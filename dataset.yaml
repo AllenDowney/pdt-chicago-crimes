@@ -19,7 +19,8 @@ description: >-
   Department's CLEAR (Citizen Law Enforcement Analysis and Reporting) system, published on the
   City's data portal and updated daily, minus the most recent seven days. Each row is a reported
   incident, except murders, which have a row per victim. Addresses are given at the block level
-  only. Nothing is asked of anyone, and there are no weights. The Police Department says the
+  only. Nothing is asked of anyone, and there are no weights. It holds the incidents reported to
+  and recorded by the Police Department, not all crime. The Police Department says the
   records may be based on preliminary information and "should not be used for comparison
   purposes over time".
 citation: "Chicago Police Department. Crimes - 2001 to Present. City of Chicago Data Portal, dataset ijzp-q8t2. https://data.cityofchicago.org/d/ijzp-q8t2, accessed [date]."
@@ -67,8 +68,9 @@ dimensions:
       The year the incident occurred; in the 2024 rows it equals the year of date in every row
       (checked 2026-11-29). The portal's table holds 2001 to the present,
       minus the most recent seven days, so on the snapshot date (2026-11-19) 2026 is a partial year;
-      the counts by year are the portal's on that date. This snapshot's data file holds the incidents
-      of 2024.
+      the counts by year are the portal's on that date, and a query on another date can give
+      different counts, since records are added and reclassified. This snapshot's data file holds
+      the incidents of 2024.
 releases:
   # A release is a dated snapshot of the portal: the publisher has no versions,
   # and the table changes daily (see build/slice.yaml and README.md).
@@ -89,11 +91,15 @@ releases:
           describe the whole table. 2,172 of the 2024 rows have no coordinates; the
           portal's change notes say records with no known location were added on
           2026-09-08, and that missing locations on recent records were mostly fixed
-          by 2026-10-01.
+          by 2026-10-01. Whether the 2,172 are the rows added on 2026-09-08 wasn't
+          checked.
         design:
           note: >-
-            The table lists every reported incident the portal publishes, not a
-            sample, so there are no weights, strata or clusters.
+            The table holds the incidents reported to and recorded by the Police
+            Department, as the portal publishes them. It has no sampling design, so
+            there are no weights, strata or clusters. The Department doesn't
+            guarantee its completeness, and crimes not reported to the police aren't
+            in it.
         sources: [crimes-metadata, crimes-2024, crimes-counts-by-year]
         key: [id]
         data_waves: ["2024"]   # the data file holds the 2024 rows; the records describe 2001 on
