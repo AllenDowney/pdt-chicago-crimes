@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.1",
- "inputs_sha256": "e2da2936298380fe5816069c080bc177c1e513d52660a33c033b2bbed896bfbb",
- "generator_sha256": "5bd837fcfa83e3bb04c37847b6e1662f093b130380ce5a4ef1067334b670c30d",
+ "pdt_version": "0.2.6",
+ "inputs_sha256": "9e328b973a590dfab8234b1143297ac93e9aa3e94149ed548e9a425d68bce313",
+ "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "chicago-crimes",
  "spec": "0.1.0",
  "files": [

@@ -3,12 +3,25 @@
 standard_version: "0.1"
 id: chicago-crimes
 title: "Crimes - 2001 to Present (City of Chicago)"
+short_title: Chicago crimes
 kind: portal   # STANDARD.md §2.1: survey, administrative or portal
 publisher:
   name: "City of Chicago, Chicago Police Department"
+  short_name: City of Chicago
   url: "https://data.cityofchicago.org/"
 url: "https://data.cityofchicago.org/d/ijzp-q8t2"
-description: "Reported incidents of crime in the City of Chicago since 2001, from the Chicago Police Department CLEAR system, published on the Chicago Data Portal (Socrata) and updated daily. Not a survey: one row per incident."
+scope: >-
+  taken from one dated snapshot of the City's data portal (2026-11-19): every column of the
+  crimes table, documented from 2001 on, with the data for incidents in 2024, and the IUCR code
+  list
+description: >-
+  Reported incidents of crime in the City of Chicago since 2001, from the Chicago Police
+  Department's CLEAR (Citizen Law Enforcement Analysis and Reporting) system, published on the
+  City's data portal and updated daily, minus the most recent seven days. Each row is a reported
+  incident, except homicides, which have a row per victim. Addresses are given at the block level
+  only. Nothing is asked of anyone, and there are no weights. The Police Department says the
+  records may be based on preliminary information and "should not be used for comparison
+  purposes over time".
 citation: "Chicago Police Department. Crimes - 2001 to Present. City of Chicago Data Portal, dataset ijzp-q8t2. https://data.cityofchicago.org/d/ijzp-q8t2"
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
@@ -41,8 +54,17 @@ terms:
   reviewed_on: "2026-11-19"
 dimensions:
   wave:
-    label: year the incident occurred
+    label: year
     column: year
+    note: >-
+      The year the incident occurred, from its date. The portal's table holds 2001 to the present,
+      minus the most recent seven days, so on the snapshot date (2026-11-19) 2026 is a partial year;
+      the counts by year are the portal's on that date. This snapshot's data file holds the incidents
+      of 2024.
+design:
+  note: >-
+    The table lists every reported incident the portal publishes, not a sample, so there are no
+    weights, strata or clusters.
 releases:
   # A release is a dated snapshot of the portal: the publisher has no versions,
   # and the table changes daily (see build/slice.yaml and README.md).
@@ -54,7 +76,7 @@ releases:
               change-note-location-0908, change-note-location-1001, terms]
     tables:
       - id: crimes
-        label: Crimes - 2001 to Present (dataset ijzp-q8t2)
+        label: Crimes table (Crimes - 2001 to Present, dataset ijzp-q8t2)
         description: >
           One row per reported incident, except homicides, which have one row
           per victim, so case_number repeats. The snapshot's data file holds the
@@ -65,8 +87,9 @@ releases:
         references:
           - columns: [iucr]
             table: iucr
+            description: the incident's IUCR code, a row of the IUCR code list
       - id: iucr
-        label: Chicago Police Department - Illinois Uniform Crime Reporting (IUCR) Codes (dataset c7ck-438e)
+        label: IUCR code list (Illinois Uniform Crime Reporting codes, dataset c7ck-438e)
         description: >
           The IUCR code list, one row per code, active or retired. Published as
           its own dataset.

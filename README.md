@@ -2,19 +2,19 @@
 
 Metadata for the [Crimes - 2001 to Present (City of Chicago)](https://data.cityofchicago.org/d/ijzp-q8t2), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** one release, the portal snapshot of 2026-11-19: 27 records in two tables (`crimes`, 22 columns; `iucr`, the code list, 5 columns). Terms not yet reviewed, so everything stays local. PublicDataToolkit Task 33.
+**Status:** one release, the portal snapshot of 2026-11-19: 27 records in two tables (`crimes`, 22 columns; `iucr`, the code list, 5 columns), with the data for incidents in 2024.
 
 <!-- The sections below are required, in this order (STANDARD.md §2.3; pdt check C11). Replace each placeholder. -->
 
 ## What the dataset is
 
-Reported incidents of crime in the City of Chicago since 2001, from the Chicago Police Department CLEAR system, published on the Chicago Data Portal (Socrata) and updated daily. Not a survey: one row per incident, except homicides, which have one row per victim.
+Reported incidents of crime in the City of Chicago since 2001, from the Chicago Police Department's CLEAR system, published on the City's data portal (Socrata) and updated daily, minus the most recent seven days. Not a survey: one row per incident, except homicides, which have one row per victim. Addresses are at the block level only.
 
 **A moving table.** The portal has no versions: rows are added and revised every day, and the columns' metadata can change at any time. So a release here is a dated snapshot. On one date, the build fetches the Socrata metadata, the IUCR code list, the portal's count of each column by year, and the rows for one data year (2024), and records each file's checksum. The release id is that date. The portal's change notes ("stories") are kept as sources.
 
 ## Terms of use
 
-The City of Chicago's Terms of Use are at https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html, and the portal labels the dataset's license "See Terms of Use". [`dataset.yaml`](dataset.yaml) quotes them. Allen Downey reviewed them on 2026-11-19: the data, documentation and metadata may ship, and the documentation may be processed by an LLM, provided the notice below goes with them. The dataset's description warns that the data "should not be used for comparison purposes over time"; heed that when using it.
+The City of Chicago's Terms of Use are at https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html, and the portal labels the dataset's license "See Terms of Use". [`dataset.yaml`](dataset.yaml) quotes them (`terms.summary`) and gives this repository's reading of them (`terms.basis`). The dataset's description adds the Police Department's disclaimer: the data may be based on preliminary information and "should not be used for comparison purposes over time", and attempts "to derive specific addresses are strictly prohibited".
 
 The Terms of Use require this notice on any application or other derivative use of the data (`terms.notice` in `dataset.yaml`):
 

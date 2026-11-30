@@ -181,15 +181,15 @@ def build_table(table, spec, release, src, hand):
                 record["availability"] = [{"wave": int(row["year"]), "n": int(row[key])}
                                           for row in counts if int(row[key]) > 0]
                 fields["availability"] = {"origin": "data_file", "source": t["counts"],
-                                          "note": "The portal's non-null count of this column, by year, from a SODA "
-                                                  "aggregate query on the snapshot date. For year, the count of rows."}
+                                          "note": "The portal's count of non-empty values in this column, by year, "
+                                                  "from its query API on the snapshot date. For year, the count of rows."}
             else:
                 report.append(f"- `{table}/{name}`: no availability; the portal's count query fails for this column type")
 
         record["source_location"] = {"source": t["metadata"], "url": f"{PORTAL}/d/{t['socrata_id']}",
                                      "upstream_id": f"{name} (column {c['id']})"}
         record["provenance"] = {"record": {"origin": "publisher", "source": t["metadata"],
-                                           "note": "Label and description: the Socrata column's name and description."},
+                                           "note": "Label and description: the column's name and description on the portal."},
                                 "fields": fields}
         records.append(record)
     return records, report
