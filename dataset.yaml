@@ -64,6 +64,9 @@ dimensions:
   wave:
     label: year
     column: year
+    caution: >-
+      The Chicago Police Department: "the information should not be used for comparison purposes
+      over time" (the dataset's description).
     note: >-
       The year the incident occurred; in the 2024 rows it equals the year of date in every row
       (checked 2026-11-29). The portal's table holds 2001 to the present,
@@ -78,6 +81,9 @@ releases:
     label: "Portal snapshot of 2026-11-19 (metadata, the IUCR code list, and the 2024 rows)"
     date: "2026-11-19"
     status: current
+    partial_waves:
+      - wave: 2026
+        note: through about 2026-11-12, seven days before the snapshot of 2026-11-19 (the portal omits the most recent seven days)
     sources: [crimes-metadata, crimes-2024, crimes-counts-by-year, iucr-metadata, iucr-codes,
               change-note-location-0908, change-note-location-1001, terms]
     tables:
