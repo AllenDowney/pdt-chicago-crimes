@@ -30,28 +30,34 @@ citation: "Chicago Police Department. Crimes - 2001 to Present. City of Chicago 
 terms:
   url: "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html"
   summary: >
-    Allen Downey decided on 2026-11-19 that data, documentation and metadata
-    ship and that LLM processing is allowed, with the City's disclaimer as the
-    notice. Users should heed the description's warning that the data "should
-    not be used for comparison purposes over time". The City of Chicago's Terms of Use (data
-    disclaimer) say the City "voluntarily provides the data on this website as
-    a service to the public", "as is", and may require a user "to terminate any
-    and all display, distribution or other use" of the data. Anyone offering
-    "any software application, or other secondary or derivative application
-    using data supplied at this website" must include the City's disclaimer
-    (quoted on that page) and comply with any additional terms of the agency
-    providing the data. Users indemnify the City. The dataset's own description
-    adds the Chicago Police Department's disclaimer, says the data "should not
-    be used for comparison purposes over time", and prohibits attempts "to
-    derive specific addresses". Nothing addresses LLM processing. The portal
-    labels the license "See Terms of Use".
+    The City of Chicago's Data Terms of Use say the City "voluntarily provides the data on this
+    website as a service to the public", "as is", and "may require a user of this data to
+    terminate any and all display, distribution or other use of any or all of the data". Any user
+    "providing any software application, or other secondary or derivative application using data
+    supplied at this website" must include the City's disclaimer (quoted as the notice below) where
+    the application can be accessed or downloaded, and comply with any additional terms of the
+    agency providing the data. Users indemnify the City. The dataset's description adds the
+    Chicago Police Department's disclaimer: the records may be based on preliminary information,
+    "should not be used for comparison purposes over time", "attempts to derive specific addresses
+    are strictly prohibited", and "the unauthorized use of the words 'Chicago Police Department'
+    ... or the unauthorized use of the Chicago Police Department logo is unlawful". The portal
+    labels the license "See Terms of Use". Neither says anything about processing by AI tools.
+  basis: >
+    The City's Terms of Use allow display and distribution of the portal's data, subject to the
+    City's right to require that they stop, and set conditions on secondary or derivative
+    applications. pdt-chicago-crimes is such an application: it carries the City's disclaimer and
+    follows the Police Department's terms in the dataset's description. It derives no addresses
+    (the rows give blocks, as published), and it names the Chicago Police Department only as the
+    publisher of the data, reading the "unauthorized use" clause as aimed at implying the
+    Department's endorsement or authority, which the site disclaims. So the data, the
+    documentation and the records may be shared.
   notice: "This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one\u2019s own risk."
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: "2026-11-19"
+  reviewed_on: "2026-11-29"
 dimensions:
   wave:
     label: year
