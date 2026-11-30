@@ -11,18 +11,18 @@ publisher:
   url: "https://data.cityofchicago.org/"
 url: "https://data.cityofchicago.org/d/ijzp-q8t2"
 scope: >-
-  taken from one dated snapshot of the City's data portal (2026-11-19): every column of the
-  crimes table, documented from 2001 on, with the data for incidents in 2024, and the IUCR code
-  list
+  taken from one dated snapshot of the City's data portal (2026-11-19): the crimes table's 22
+  named columns (not the portal's 9 computed-region columns), documented from 2001 on, with the
+  data for incidents in 2024, and the IUCR code list
 description: >-
   Reported incidents of crime in the City of Chicago since 2001, from the Chicago Police
   Department's CLEAR (Citizen Law Enforcement Analysis and Reporting) system, published on the
   City's data portal and updated daily, minus the most recent seven days. Each row is a reported
-  incident, except homicides, which have a row per victim. Addresses are given at the block level
+  incident, except murders, which have a row per victim. Addresses are given at the block level
   only. Nothing is asked of anyone, and there are no weights. The Police Department says the
   records may be based on preliminary information and "should not be used for comparison
   purposes over time".
-citation: "Chicago Police Department. Crimes - 2001 to Present. City of Chicago Data Portal, dataset ijzp-q8t2. https://data.cityofchicago.org/d/ijzp-q8t2"
+citation: "Chicago Police Department. Crimes - 2001 to Present. City of Chicago Data Portal, dataset ijzp-q8t2. https://data.cityofchicago.org/d/ijzp-q8t2, accessed [date]."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
 # to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
@@ -57,14 +57,11 @@ dimensions:
     label: year
     column: year
     note: >-
-      The year the incident occurred, from its date. The portal's table holds 2001 to the present,
+      The year the incident occurred; in the 2024 rows it equals the year of date in every row
+      (checked 2026-11-29). The portal's table holds 2001 to the present,
       minus the most recent seven days, so on the snapshot date (2026-11-19) 2026 is a partial year;
       the counts by year are the portal's on that date. This snapshot's data file holds the incidents
       of 2024.
-design:
-  note: >-
-    The table lists every reported incident the portal publishes, not a sample, so there are no
-    weights, strata or clusters.
 releases:
   # A release is a dated snapshot of the portal: the publisher has no versions,
   # and the table changes daily (see build/slice.yaml and README.md).
@@ -78,16 +75,28 @@ releases:
       - id: crimes
         label: Crimes table (Crimes - 2001 to Present, dataset ijzp-q8t2)
         description: >
-          One row per reported incident, except homicides, which have one row
-          per victim, so case_number repeats. The snapshot's data file holds the
-          rows for 2024; the records describe the whole table.
+          One row per reported incident, except murders, which have one row per
+          victim, so case_number repeats: in the 2024 rows, the 54 rows that share a
+          case_number are all IUCR 0110, first degree murder (checked 2026-11-29).
+          The snapshot's data file holds the 259,696 rows for 2024; the records
+          describe the whole table. 2,172 of the 2024 rows have no coordinates; the
+          portal's change notes say records with no known location were added on
+          2026-09-08, and that missing locations on recent records were mostly fixed
+          by 2026-10-01.
+        design:
+          note: >-
+            The table lists every reported incident the portal publishes, not a
+            sample, so there are no weights, strata or clusters.
         sources: [crimes-metadata, crimes-2024, crimes-counts-by-year]
         key: [id]
         data_waves: ["2024"]   # the data file holds the 2024 rows; the records describe 2001 on
         references:
           - columns: [iucr]
             table: iucr
-            description: the incident's IUCR code, a row of the IUCR code list
+            description: >-
+              the incident's IUCR code, a row of the IUCR code list; in the 2024 rows,
+              primary_type and description equal the list's primary_description and
+              secondary_description in every row (checked 2026-11-29)
       - id: iucr
         label: IUCR code list (Illinois Uniform Crime Reporting codes, dataset c7ck-438e)
         description: >
