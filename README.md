@@ -22,6 +22,8 @@ The Terms of Use require this notice on any application or other derivative use 
 
 ## How to get the data
 
+Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
+
 Every file comes from the portal's API: [`sources.yaml`](sources.yaml) lists each URL, where it goes in `data/raw/<release>/`, and its checksum on the snapshot date.
 
 ```bash
