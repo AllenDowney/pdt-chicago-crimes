@@ -78,6 +78,9 @@ releases:
   # A release is a dated snapshot of the portal: the publisher has no versions,
   # and the table changes daily (see build/slice.yaml and README.md).
   - id: "20261119"
+    # Cumulative: the portal's crimes table holds every year from 2001 with a year column (STANDARD §2.1);
+    # the snapshot's data file holds only 2024 (data_waves).
+    kind: cumulative
     label: "Portal snapshot of 2026-11-19 (metadata, the IUCR code list, and the 2024 rows)"
     date: "2026-11-19"
     status: current

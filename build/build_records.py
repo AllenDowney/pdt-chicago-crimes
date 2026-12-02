@@ -122,6 +122,21 @@ def rule(name, source, note=None):
             **({"note": note} if note else {})}
 
 
+ROLE_RULE_VERSION = "0.1"
+
+
+def role_of(name, t, spec):
+    """The record's role (STANDARD §4.1) and its origin: slice.yaml's roles, by hand, with their reasons; else,
+    by rule chicago_role, identifier for an identifier and observed for the rest (the police record's fields)."""
+    if (r := (t.get("roles") or {}).get(name)):
+        meta = spec["roles"]
+        return r["role"], {"origin": "hand", "author": meta["author"], "date": meta["date"], "note": r["note"]}
+    rule_ = {"origin": "rule", "rule": "chicago_role", "rule_version": ROLE_RULE_VERSION}
+    if t["measure"].get(name) == "identifier":
+        return "identifier", {**rule_, "note": "An identifier (measure identifier)."}
+    return "observed", {**rule_, "note": "A field of the police record of the incident, not an answer to a question."}
+
+
 def build_table(table, spec, release, src, hand):
     t = spec["tables"][table]
     columns = socrata_columns(ROOT / src[t["metadata"]]["path"])
@@ -160,6 +175,7 @@ def build_table(table, spec, release, src, hand):
             fields["measure"] = hand
         if "variable_type" in record:
             fields["variable_type"] = hand
+        record["role"], _ = role_of(name, t, spec)   # the origin waits for v0.4.1 (role in provenance.fields)
 
         if table == "crimes" and name == "iucr":
             record["code_list"] = iucr_list_id(release)

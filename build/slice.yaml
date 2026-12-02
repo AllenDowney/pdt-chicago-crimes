@@ -11,6 +11,13 @@ author: Claude (PublicDataToolkit Task 33)
 date: "2026-11-19"
 data_year: 2024
 
+# Roles the build can't read from the sources (Task 82, STANDARD §4.1), by hand, each with its reason.
+# The build gives the rest by rule (chicago_role): the identifiers (measure identifier) are identifier,
+# and every other column of the crimes table is observed, a field of the police record.
+roles:
+  author: Claude (PublicDataToolkit Task 82)
+  date: "2026-12-02"
+
 tables:
   crimes:
     socrata_id: ijzp-q8t2
@@ -44,6 +51,12 @@ tables:
       id: administrative
       updated_on: administrative
       location: computed
+    roles:
+      primary_type: {role: recode, note: "The portal's description: \"The primary description of the IUCR code.\" In the 2024 rows it equals the code list's primary_description for the row's IUCR code in every row (checked 2026-11-29)."}
+      description: {role: recode, note: "The portal's description: \"The secondary description of the IUCR code\". In the 2024 rows it equals the code list's secondary_description in every row (checked 2026-11-29)."}
+      year: {role: recode, note: "The year of date: in the 2024 rows it equals the year of date in every row (checked 2026-11-29)."}
+      location: {role: recode, note: "The portal's type is computed (Socrata location), \"in a format that allows for creation of maps\": the point of latitude and longitude."}
+      updated_on: {role: administrative, note: "\"Date and time the record was last updated\": the portal's bookkeeping, not a fact about the incident."}
   iucr:
     socrata_id: c7ck-438e
     metadata: iucr-metadata
@@ -54,3 +67,8 @@ tables:
       secondary_description: categorical
       index_code: categorical
       active: categorical
+    roles:
+      primary_description: {role: administrative, note: "The code list's own description of the code: the publisher's reference data, not a record of an incident."}
+      secondary_description: {role: administrative, note: "As primary_description."}
+      index_code: {role: administrative, note: "The code list's classification of the code (index or non-index crime): reference data."}
+      active: {role: administrative, note: "\"Whether the code is active. Retired codes (No) are present in this dataset for historical reference\": the publisher's bookkeeping of the list."}
