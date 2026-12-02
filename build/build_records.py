@@ -175,7 +175,7 @@ def build_table(table, spec, release, src, hand):
             fields["measure"] = hand
         if "variable_type" in record:
             fields["variable_type"] = hand
-        record["role"], _ = role_of(name, t, spec)   # the origin waits for v0.4.1 (role in provenance.fields)
+        record["role"], fields["role"] = role_of(name, t, spec)
 
         if table == "crimes" and name == "iucr":
             record["code_list"] = iucr_list_id(release)
